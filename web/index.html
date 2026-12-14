@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decide por mí · Te planifico lo que más te cuesta</title>
+  <meta name="description" content="Haz un test de 2 minutos y recibe un plan gratis para lo que más te cuesta decidir: comidas, planes, regalos u organizar tu semana.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🎯%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <a class="marca" href="./" aria-label="Decide por mí, inicio"><span aria-hidden="true">🎯</span> Decide por mí</a>
+    <button id="btn-tema" class="btn-icono" type="button" aria-pressed="false" aria-label="Cambiar a modo oscuro">🌙</button>
+  </header>
+
+  <main id="principal" tabindex="-1">
+
+    <!-- 1. Portada -->
+    <section id="v-inicio" class="vista" aria-labelledby="t-inicio">
+      <p class="etiqueta">Gratis · Sin registro · 2 minutos</p>
+      <h1 id="t-inicio">Te planifico lo que más te cuesta decidir</h1>
+      <p class="entrada">¿Qué cenamos? ¿Qué le regalo? ¿Qué hacemos el sábado? Haz un test corto, descubre tu estilo de decisión y recibe un plan con las decisiones de la semana ya tomadas.</p>
+      <button class="btn btn-principal" type="button" data-ir="test">Empezar el test</button>
+      <div id="hay-plan" class="aviso-suave" hidden>
+        <p>Tienes un plan guardado en este dispositivo.</p>
+        <button class="btn btn-secundario" type="button" data-ir="resultado">Ver mi plan</button>
+      </div>
+      <ul class="puntos">
+        <li><strong>Tú decides al final.</strong> Proponemos; nunca compramos ni pagamos nada por ti.</li>
+        <li><strong>Tus datos se quedan en tu móvil.</strong> Sin cuentas, sin email, sin nombre.</li>
+        <li><strong>Funciona con IA.</strong> Puede equivocarse: revisa siempre lo que te propone.</li>
+      </ul>
+    </section>
+
+    <!-- 2. Test -->
+    <section id="v-test" class="vista" aria-labelledby="t-pregunta" hidden>
+      <div class="progreso" aria-hidden="true"><div id="barra" class="progreso-barra"></div></div>
+      <p id="paso" class="etiqueta" aria-live="polite"></p>
+      <form id="form-test" novalidate>
+        <fieldset id="campo">
+          <legend><h2 id="t-pregunta"></h2></legend>
+          <p id="ayuda-pregunta" class="ayuda"></p>
+          <div id="opciones" class="opciones"></div>
+          <p id="error-pregunta" class="error" role="alert" hidden></p>
+        </fieldset>
+        <div class="acciones">
+          <button id="btn-atras" class="btn btn-secundario" type="button">Atrás</button>
+          <button id="btn-siguiente" class="btn btn-principal" type="submit">Siguiente</button>
+        </div>
+      </form>
+      <p class="nota">Esto es una herramienta para organizarte, no un test psicológico ni consejo médico.</p>
+    </section>
+
+    <!-- 3. Perfil -->
+    <section id="v-perfil" class="vista" aria-labelledby="t-perfil" hidden>
+      <p class="etiqueta">Tu estilo de decisión</p>
+      <h1 id="t-perfil"></h1>
+      <p id="perfil-texto" class="entrada"></p>
+      <div class="tarjeta">
+        <h2>Tu consejo</h2>
+        <p id="perfil-consejo"></p>
+      </div>
+      <p class="nota">Es un estilo, no un diagnóstico. Esto no es un test psicológico.</p>
+      <button id="btn-plan" class="btn btn-principal" type="button">Hazme el plan</button>
+      <button class="btn btn-secundario" type="button" data-ir="test">Cambiar respuestas</button>
+    </section>
+
+    <!-- 4. Resultado de la IA -->
+    <section id="v-resultado" class="vista" aria-labelledby="t-resultado" hidden>
+      <div id="cargando" class="cargando" hidden role="status">
+        <span class="spinner" aria-hidden="true"></span> <span id="cargando-texto">Pensando tu plan…</span>
+      </div>
+      <p id="error-ia" class="error" role="alert" hidden></p>
+      <div id="resultado" aria-live="polite"></div>
+      <div id="acciones-resultado" class="acciones-col" hidden>
+        <button id="btn-ahora" class="btn btn-principal" type="button">Decide por mí ahora</button>
+        <button id="btn-otra" class="btn btn-secundario" type="button" hidden>Otra</button>
+        <button id="btn-nuevo-plan" class="btn btn-secundario" type="button">Hazme otro plan</button>
+        <p id="quedan" class="nota"></p>
+      </div>
+      <div id="valorar" class="tarjeta" hidden>
+        <h2 id="t-valorar">¿Te ha quitado un problema de encima?</h2>
+        <div class="fila" role="group" aria-labelledby="t-valorar">
+          <button class="btn btn-voto" type="button" data-voto="up" aria-label="Sí, me sirve">👍 Sí</button>
+          <button class="btn btn-voto" type="button" data-voto="down" aria-label="No me sirve">👎 No</button>
+        </div>
+        <h2 id="t-pagar">¿Pagarías 2 € al mes por esto? <span class="ayuda">(opcional, solo para aprender)</span></h2>
+        <div class="fila" role="group" aria-labelledby="t-pagar">
+          <button class="btn btn-voto" type="button" data-voto="pagaria_si">Sí</button>
+          <button class="btn btn-voto" type="button" data-voto="pagaria_quiza">Quizá</button>
+          <button class="btn btn-voto" type="button" data-voto="pagaria_no">No</button>
+        </div>
+        <p id="gracias" class="ok" role="status" hidden>¡Gracias!</p>
+      </div>
+    </section>
+
+    <!-- 5. Ayuda (crisis) -->
+    <section id="v-ayuda" class="vista" aria-labelledby="t-ayuda" hidden>
+      <h1 id="t-ayuda">No estás solo. Hay gente para ayudarte ahora.</h1>
+      <p class="entrada">Por lo que has escrito, ahora lo importante no es un plan. Hablar con alguien ayuda, y es gratis.</p>
+      <a class="btn btn-principal btn-tel" href="tel:024">Llamar al 024</a>
+      <p>Línea de atención a la conducta suicida. Gratis, 24 horas, todos los días.</p>
+      <a class="btn btn-secundario btn-tel" href="tel:112">Emergencias: 112</a>
+      <p>También puedes pedir cita con tu médico de cabecera o hablar con alguien de confianza.</p>
+      <button class="btn btn-secundario" type="button" data-ir="inicio">Volver al inicio</button>
+    </section>
+
+    <div id="ts" class="ts"></div>
+  </main>
+
+  <footer class="pie">
+    <p><a href="privacidad.html">Privacidad y cómo funciona</a> · <button id="btn-borrar" class="enlace" type="button">Borrar mis preferencias</button></p>
+    <p>Proyecto gratuito y sin ánimo de lucro. Para mayores de 18 años. Si lo necesitas: <a href="tel:024">024</a> · <a href="tel:112">112</a></p>
+  </footer>
+</body>
+</html>
